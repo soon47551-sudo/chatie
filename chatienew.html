@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatie — Premium Encrypted Messaging Matrix</title>
+    <meta name="theme-color" content="#00a884">
+    <meta name="description" content="Next-generation end-to-end encrypted messaging platform combining WhatsApp simplicity with Messenger personalization.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="applicationUniversalViewportRouterStage" class="app-view-stage">
+        
+        <section id="viewShellAuthGateway" class="app-view-stage" style="background: linear-gradient(135deg, #00a884 0%, #0084ff 100%);">
+            
+            <div id="authSubCardWelcome" class="auth-card-viewport">
+                <div class="auth-brand-logo">C</div>
+                <div>
+                    <h2 style="font-size: 24px; font-weight: 800;">Welcome to Chatie</h2>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">End-to-End Encrypted Secure Personal Messaging Matrix Hub.</p>
+                </div>
+                <button class="action-btn-primary" onclick="navigateAuthenticationStepState('login')">Get Started Securely →</button>
+                <div style="font-size: 12px; color: var(--text-muted);">Secured via asymmetric cryptographic session pipelines.</div>
+            </div>
+
+            <div id="authSubCardLogin" class="auth-card-viewport is-hidden">
+                <h3 style="font-size: 22px; font-weight: 700;">Account Authentication</h3>
+                <form id="formAuthLoginContext" onsubmit="executeAccountAuthenticationPipeline(event)" style="display:flex; flex-direction:column; gap:16px;">
+                    <div class="form-control-row">
+                        <label for="loginFieldUsername">Username or Registered Identity</label>
+                        <input type="text" id="loginFieldUsername" class="input-element" required value="eric_njoroge">
+                    </div>
+                    <div class="form-control-row">
+                        <label for="loginFieldPassword">Secure Password Key Matrix</label>
+                        <input type="password" id="loginFieldPassword" class="input-element" required value="••••••••••••">
+                    </div>
+                    <div class="control-flex-row" style="justify-content: space-between;">
+                        <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+                            <input type="checkbox" checked id="chkLoginRememberDeviceState"> Remember Session Token
+                        </label>
+                    </div>
+                    <button type="submit" class="action-btn-primary">Verify Matrix Credentials</button>
+                </form>
+                <p style="font-size: 13px; color: var(--text-muted);">New to the platform grid? <button class="text-navigation-link" onclick="navigateAuthenticationStepState('signup')">Provision New Identity Account</button></p>
+            </div>
+
+            <div id="authSubCardSignUp" class="auth-card-viewport is-hidden">
+                <h3 style="font-size: 22px; font-weight: 700;">Identity Provisioning</h3>
+                <div style="max-height: 380px; overflow-y: auto; padding-right: 4px; display:flex; flex-direction:column; gap:14px;">
+                    <div class="form-control-row">
+                        <label>Cellular Identifier Pipeline Token</label>
+                        <div class="phone-input-composite">
+                            <select class="input-element country-selector" id="signUpCountryDialingCodeSelector">
+                                <option value="+254">🇰🇪 +254</option>
+                                <option value="+1">🇺🇸 +1</option>
+                                <option value="+44">🇬🇧 +44</option>
+                                <option value="+81">🇯🇵 +81</option>
+                            </select>
+                            <input type="tel" class="input-element" id="signUpPhoneIdentString" placeholder="712345678" required>
+                        </div>
+                    </div>
+                    <div class="form-control-row">
+                        <label for="signUpFieldFullName">Full Legal or Public Alias Name</label>
+                        <input type="text" id="signUpFieldFullName" class="input-element" value="Eric Njoroge">
+                    </div>
+                    <div class="form-control-row">
+                        <label for="signUpFieldUsername">Unique Account ID Reference Handler</label>
+                        <input type="text" id="signUpFieldUsername" class="input-element" value="eric_njoroge">
+                    </div>
+                    <div class="form-control-row">
+                        <label for="signUpFieldPassword">Access Password Key</label>
+                        <input type="password" id="signUpFieldPassword" class="input-element" value="SecretPasswordText">
+                    </div>
+                </div>
+                <button class="action-btn-primary" onclick="navigateAuthenticationStepState('otp')">Request Token Transmission Key →</button>
+            </div>
+
+            <div id="authSubCardOtp" class="auth-card-viewport is-hidden">
+                <h3 style="font-size: 22px; font-weight: 700;">One-Time Verification Token</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">A mock verification numeric framework token has been pushed to your cellular line network routing node.</p>
+                <div class="form-control-row" style="align-items: center;">
+                    <input type="text" id="otpFieldEntryToken" class="input-element" placeholder="• • • • • •" style="text-align:center; font-size:24px; letter-spacing:8px; max-width:200px;" maxlength="6" value="783921">
+                </div>
+                <button class="action-btn-primary" onclick="executeAccountAuthenticationPipeline(null)">Finalize Token Alignment</button>
+            </div>
+        </section>
+
+        <section id="viewShellCoreWorkspaceApp" class="app-view-stage is-hidden">
+            <div class="chatie-core-workspace">
+                
+                <div class="app-sidebar-column">
+                    <nav class="system-nav-rail" aria-label="Main Application Function System Directory">
+                        <div class="nav-rail-group">
+                            <button class="rail-tab-btn is-active" id="railBtnChats" onclick="switchSidebarActivePanel('chats')" aria-label="Active Encrypted Chat Panels Stream Node">
+                                💬 <span class="badge-counter" id="badgeTotalUnreadCount">4</span>
+                            </button>
+                            <button class="rail-tab-btn" id="railBtnCalls" onclick="switchSidebarActivePanel('calls')" aria-label="Audio Video Telemetry Voice Call Engine History">📞</button>
+                            <button class="rail-tab-btn" id="railBtnStatus" onclick="switchSidebarActivePanel('status')" aria-label="Ephemeral Stories Profile Status Array Elements">⏳</button>
+                            <button class="rail-tab-btn" id="railBtnCommunities" onclick="switchSidebarActivePanel('communities')" aria-label="Public Encrypted Broadcaster Communities Grid">👥</button>
+                            <button class="rail-tab-btn" id="railBtnContacts" onclick="switchSidebarActivePanel('contacts')" aria-label="Contact Rosters Directory Synchronizer Matrix">👤</button>
+                        </div>
+                        <div class="nav-rail-group">
+                            <button class="rail-tab-btn" onclick="launchSettingsModalFrameCenter('profile')" aria-label="Active Primary Account Identity Settings View">⚙️</button>
+                        </div>
+                    </nav>
+
+                    <div class="sidebar-content-viewpane" id="sidebarViewpaneChats">
+                        <div class="viewpane-header">
+                            <div class="viewpane-header-top">
+                                <h2>Chats Grid</h2>
+                                <button class="chat-header-icon-btn" onclick="launchSettingsModalFrameCenter('chat-bubble')" aria-label="Open Workspace Personalization Preferences">🎨</button>
+                            </div>
+                            <input type="search" class="input-element" placeholder="Search parameters, identities, encryption groups..." oninput="executeSearchRosterFilterPipeline(this.value)">
+                        </div>
+                        <div class="scrollable-list-viewport" id="chatRosterContainerScrollBox" role="tablist">
+                            </div>
+                    </div>
+
+                    <div class="sidebar-content-viewpane is-hidden" id="sidebarViewpaneCalls">
+                        <div class="viewpane-header"><h2>Call History Logs</h2></div>
+                        <div class="scrollable-list-viewport" id="callLogsContainerScrollBox">
+                            </div>
+                    </div>
+
+                    <div class="sidebar-content-viewpane is-hidden" id="sidebarViewpaneStatus">
+                        <div class="viewpane-header"><h2>Status Updates Matrix</h2></div>
+                        <div class="scrollable-list-viewport" id="statusGridContainerScrollBox">
+                            </div>
+                    </div>
+
+                    <div class="sidebar-content-viewpane is-hidden" id="sidebarViewpaneCommunities">
+                        <div class="viewpane-header"><h2>Sub-Communities Node</h2></div>
+                        <div class="scrollable-list-viewport" id="communitiesContainerScrollBox">
+                            </div>
+                    </div>
+
+                    <div class="sidebar-content-viewpane is-hidden" id="sidebarViewpaneContacts">
+                        <div class="viewpane-header">
+                            <div class="viewpane-header-top">
+                                <h2>Contacts Directory</h2>
+                                <button class="action-btn-primary" style="padding:6px 12px; font-size:12px; width:auto;" onclick="triggerManualContactAdditionDialogueModal()">+ Add Manual Identity</button>
+                            </div>
+                        </div>
+                        <div class="scrollable-list-viewport" id="contactsDirectoryContainerScrollBox">
+                            </div>
+                    </div>
+
+                </div>
+
+                <div class="chat-window-viewport" id="activeChatViewportPrimaryFrame">
+                    
+                    <div class="chat-canvas-wallpaper-layer" id="chatWindowWallpaperLayerNode">
+                        <canvas class="live-wallpaper-canvas is-hidden" id="liveWallpaperRenderCanvasNode"></canvas>
+                    </div>
+
+                    <header class="chat-viewport-header">
+                        <div class="chat-header-identity" onclick="launchActivePeerProfileInspectorPaneModal()">
+                            <button class="chat-header-icon-btn mobile-back-control" style="display:none;" onclick="dismissActiveChatMobileViewportView()" aria-label="Return back to sidebar thread navigation stack list">←</button>
+                            <div class="item-avatar-box" id="activeChatHeaderAvatarFrame" style="width:40px; height:40px;">M</div>
+                            <div class="chat-header-text">
+                                <h3 id="activeChatHeaderTitleField">Select a Thread Node</h3>
+                                <span id="activeChatHeaderPresenceSubtextField">Encrypted transmission standby</span>
+                            </div>
+                        </div>
+                        <div class="chat-header-controls" id="chatHeaderOperationalToolbarActionGroup">
+                            <button class="chat-header-icon-btn" onclick="initiateTelemetryCallSignalEventLoop('voice')" aria-label="Initiate voice streaming frequency allocation">📞</button>
+                            <button class="chat-header-icon-btn" onclick="initiateTelemetryCallSignalEventLoop('video')" aria-label="Initiate encrypted full-duplex video viewport call matrix link">📹</button>
+                            <button class="chat-header-icon-btn" onclick="alert('Search chat ledger query pipeline active.')" aria-label="Search current chat historical string elements">🔍</button>
+                            <button class="chat-header-icon-btn" onclick="alert('Context profile rules operational data stream linked.')" aria-label="Extended operational data menus">⋮</button>
+                        </div>
+                    </header>
+
+                    <div class="chat-logs-stream" id="chatActiveThreadLogsScrollArea" role="log">
+                        <div class="encryption-notice-pill">
+                            🔒 Messages and calls are end-to-end encrypted. Only you and the recipient can read or listen to them. No intermediate routing relay clusters can intercept packet payload states.
+                        </div>
+                        </div>
+
+                    <footer class="chat-composition-dock" id="chatCompositionDockFooterControlGroup">
+                        <button class="dock-action-btn" onclick="alert('Triggering system emoji picker mapping parameters framework...')" aria-label="Insert interactive graphic emoji symbol">😀</button>
+                        <button class="dock-action-btn" onclick="triggerDeviceFileSystemPayloadUploadSelector()" aria-label="Attach cryptographic file payload chunk or raw asset data">📎</button>
+                        <input type="file" id="deviceAttachmentNativeHiddenSelectorNode" class="is-hidden" onchange="executeDeviceFileAttachmentStreamPipeline(this)">
+                        
+                        <div id="chatMessageEditableCompositionInputBox" class="composition-input-box" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Secure encrypted transmission field string body text entry box" onkeydown="executeCompositionFormKeyboardInterceptionPipeline(event)"></div>
+                        
+                        <button class="dock-action-btn" onclick="alert('Acquiring hardware audio layer frequency sampling... Real-time secure microphone capture online.')" aria-label="Record voice note transmission loop">🎤</button>
+                        <button class="dock-action-btn send-payload" onclick="transmitFormCompositionPayloadDataStream()" aria-label="Transmit encrypted data packets to stream sequence">➤</button>
+                    </footer>
+
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <div id="modalShellSettingsPreferencesCenter" class="fullscreen-modal-shroud is-hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+        <div class="settings-workspace-modal">
+            
+            <nav class="settings-nav-pane" aria-label="Settings Categories Controls Grid">
+                <ul class="settings-nav-list" role="tablist">
+                    <li class="settings-nav-item is-selected" id="settTabLinkProfile"><button onclick="switchSettingsModalActivePaneTab('profile')">👤 Profile Configuration</button></li>
+                    <li class="settings-nav-item" id="settTabLinkBubble"><button onclick="switchSettingsModalActivePaneTab('chat-bubble')">🎨 Bubble Customization</button></li>
+                    <li class="settings-nav-item" id="settTabLinkWallpaper"><button onclick="switchSettingsModalActivePaneTab('wallpaper')">🖼️ Wallpaper Ledger</button></li>
+                    <li class="settings-nav-item" id="settTabLinkPrivacy"><button onclick="switchSettingsModalActivePaneTab('privacy')">🔒 Advanced Security</button></li>
+                </ul>
+                <div class="settings-dismiss-action-row" style="padding: 0 16px;">
+                    <button class="action-btn-primary" style="background:#4a5568;" onclick="dismissSettingsModalFrameCenter()">Dismiss Panel</button>
+                </div>
+            </nav>
+
+            <main class="settings-content-viewport" id="settingsDynamicPanesContentAreaBox">
+                
+                <div class="settings-section-block" id="settSectionPaneProfile">
+                    <h3 id="settingsModalTitle">Profile Configuration Profile</h3>
+                    <div class="control-flex-row" style="gap:24px;">
+                        <div class="item-avatar-box" id="profileSetupAvatarDisplayPreviewElement" style="width:96px; height:96px; font-size:36px;">E</div>
+                        <div style="display:flex; flex-direction:column; gap:8px;">
+                            <label for="nativeAvatarImageUploadSelector" class="action-btn-primary" style="padding:8px 16px; font-size:13px; cursor:pointer;">Upload New Source Asset Frame</label>
+                            <input type="file" id="nativeAvatarImageUploadSelector" accept="image/*" class="sr-only" onchange="executeProfileImageCropResizePipeline(this)">
+                            <button class="action-btn-primary" style="background:#e53e3e; padding:8px 16px; font-size:13px;" onclick="executeProfileImageRemovalPipeline()">Purge Profile Frame Asset</button>
+                        </div>
+                    </div>
+                    <div class="form-control-row"><label>Display Label Name Reference</label><input type="text" class="input-element" id="profFieldNameInput" value="Eric Njoroge"></div>
+                    <div class="form-control-row"><label>System Handler Index Alias</label><input type="text" class="input-element" id="profFieldUsernameInput" value="eric_njoroge"></div>
+                    <div class="form-control-row"><label>Status Description Matrix Bio Field String</label><textarea class="input-element" id="profFieldBioInput" style="resize:vertical; min-height:60px;">Exploring next-generation digital product designs and secure frontend UI frameworks.</textarea></div>
+                    <button class="action-btn-primary" onclick="executeProfileDetailsSynchronizationPipeline()">Commit Profile State Updates</button>
+                </div>
+
+                <div class="settings-section-block is-hidden" id="settSectionPaneChatBubble">
+                    <h3>Chat Bubble Customization Engine</h3>
+                    <div class="control-flex-row">
+                        <div class="slider-composite-group">
+                            <div><span>Preset Theme Palette Selection Layout Matrix</span></div>
+                            <div class="color-palette-grid" id="bubblePresetPalettesTokenGridInjectionBox">
+                                </div>
+                        </div>
+                    </div>
+                    <div class="control-flex-row">
+                        <div class="slider-composite-group">
+                            <div><span>Dynamic HEX/RGB Advanced Custom Picker Asset</span><span id="lblBubbleColorTextHexCodeValue">#d9fdd3</span></div>
+                            <input type="color" class="input-element" style="height:44px; padding:2px; cursor:pointer;" value="#d9fdd3" oninput="executeLiveBubbleColorTransformationPipeline(this.value)">
+                        </div>
+                    </div>
+                    <div class="control-flex-row">
+                        <div class="slider-composite-group">
+                            <div><span>Opacity Density Matrix Filter Value</span><span id="lblBubbleOpacityMetricsPercent">100%</span></div>
+                            <input type="range" class="range-slider-node" min="10" max="100" value="100" oninput="executeLiveBubbleOpacityTransformationPipeline(this.value)">
+                        </div>
+                        <div class="slider-composite-group">
+                            <div><span>Structural Profile Bubble Geometry Contour Node Shape</span></div>
+                            <select class="input-element" onchange="executeLiveBubbleGeometryTransformationPipeline(this.value)">
+                                <option value="teardrop">Teardrop Geometric Contour Tail Model</option>
+                                <option value="rounded-rect">Rounded Linear Rectangle Matrix</option>
+                                <option value="pill">Pill-Shaped High Radius Segment</option>
+                                <option value="glassmorphism">Glassmorphism Frosted Shroud Profile</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-live-sandbox-panel">
+                        <span class="sandbox-caption-tag">Live Sandbox Rendering Engine Preview Container</span>
+                        <div class="msg-bubble-row is-user"><div class="bubble-payload-card has-tail">This is a dynamic preview of your customization settings applied to Chatie bubbles.<div class="bubble-meta-row">12:00 PM<span>✓✓</span></div></div></div>
+                    </div>
+                </div>
+
+                <div class="settings-section-block is-hidden" id="settSectionPaneWallpaper">
+                    <h3>Wallpaper & Canvas Background Ledger Engine</h3>
+                    <div class="form-control-row">
+                        <label>Select Matrix Canvas Core Mode Layer</label>
+                        <select class="input-element" id="selectWallpaperCoreSystemModeSelectorDropdown" onchange="executeLiveWallpaperModeTransitionPipeline(this.value)">
+                            <option value="solid-colors">Standard Monochromatic Solid Palettes Layer</option>
+                            <option value="built-in-library">Premium Structural Photo Library Matrix</option>
+                            <option value="live-particle-shaders">Dynamic Mathematical Live Particle Engine (Canvas)</option>
+                            <option value="video-loop-shaders">Dynamic High-Performance HTML5 Video Canvas Loops</option>
+                        </select>
+                    </div>
+                    
+                    <div id="nestedWallpaperControlsSolidColors" class="control-flex-row color-palette-grid" style="max-height:100px;">
+                        </div>
+
+                    <div id="nestedWallpaperControlsLibraryGrid" class="control-flex-row is-hidden" style="gap:8px; display:grid; grid-template-columns:repeat(auto-fill, minmax(80px, 1fr));">
+                        <button style="border:none; height:60px; border-radius:6px; background:url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=150&q=80') center; background-size:cover; cursor:pointer;" onclick="applyPhotoLibraryBackgroundAssetToken('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1200&q=80')" aria-label="New York Street View asset option"></button>
+                        <button style="border:none; height:60px; border-radius:6px; background:url('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=150&q=80') center; background-size:cover; cursor:pointer;" onclick="applyPhotoLibraryBackgroundAssetToken('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1200&q=80')" aria-label="Tokyo Cyberpunk street option"></button>
+                        <button style="border:none; height:60px; border-radius:6px; background:url('https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=150&q=80') center; background-size:cover; cursor:pointer;" onclick="applyPhotoLibraryBackgroundAssetToken('https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1200&q=80')" aria-label="Nature Forest trail background asset option"></button>
+                    </div>
+
+                    <div id="nestedWallpaperControlsLiveShaders" class="control-flex-row is-hidden">
+                        <div class="slider-composite-group">
+                            <label>Mathematical Processing Particle Array Configuration</label>
+                            <select class="input-element" onchange="engageActiveParticleShaderAlgorithmLoop(this.value)">
+                                <option value="rain">Simulated Rainfall Precipitation Intersect</option>
+                                <option value="snow">Simulated Geometric Hexagonal Crystalline Snowfall</option>
+                                <option value="aurora">Simulated High-Altitude Atmospheric Aurora Vector Shaders</option>
+                                <option value="fireflies">Simulated Bioluminescent Forest Firefly Particle Array</option>
+                                <option value="space">Simulated Infinite Space Hyperdrive Expansion Vector</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="nestedWallpaperControlsVideoShaders" class="control-flex-row is-hidden">
+                        <div class="slider-composite-group">
+                            <label>Select System Video Loop Engine Node</label>
+                            <select class="input-element" onchange="engageActiveVideoShaderLoopPipeline(this.value)">
+                                <option value="https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-41863-large.mp4">Abstract Cyberpunk Cyber Laser Frequencies Grid</option>
+                                <option value="https://assets.mixkit.co/videos/preview/mixkit-texture-of-flowing-water-43301-large.mp4">Organic Microscopic Hydro-Flow Textures Grid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="control-flex-row" style="border-top:1px solid var(--border-color); padding-top:16px;">
+                        <div class="slider-composite-group">
+                            <div><span>Post-Process Gaussian Blur Filter Strength</span><span id="lblPostProcessBlurValueString">0px</span></div>
+                            <input type="range" class="range-slider-node" min="0" max="20" value="0" oninput="executeLiveWallpaperFilterAdjustmentPipeline('blur', this.value)">
+                        </div>
+                        <div class="slider-composite-group">
+                            <div><span>Post-Process Canvas Exposure Brightness Control</span><span id="lblPostProcessExposureValueString">100%</span></div>
+                            <input type="range" class="range-slider-node" min="30" max="150" value="100" oninput="executeLiveWallpaperFilterAdjustmentPipeline('brightness', this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section-block is-hidden" id="settSectionPanePrivacy">
+                    <h3>Advanced Asymmetric Cryptography & Security Privacy Context</h3>
+                    <div style="background:var(--bg-surface-hover); padding:16px; border-radius:8px; border:1px solid var(--border-color); display:flex; flex-direction:column; gap:8px;">
+                        <p style="font-size:13.5px; font-weight:bold;">🔒 Active Device Pair Keys Fingerprint Hash Check</p>
+                        <code style="font-size:11.5px; font-family:monospace; background:var(--bg-main); padding:8px; border-radius:4px; word-break:break-all;" id="lblCryptographicDeviceIdentityKeyPairHashSignatureString">SHA256:DH-ECDH-ED25519-AESGCM-LOCAL-PROVISIONED-KEY-TOKEN-STRING-HASH-MOCK-VERIFICATION</code>
+                    </div>
+                    <label style="display:flex; align-items:flex-start; gap:10px; font-size:14px; cursor:pointer;">
+                        <input type="checkbox" checked style="margin-top:3px;" onchange="alert('Reciprocal Read Status rules configuration modified pipeline saved.')">
+                        <div>
+                            <strong>Transmit Reciprocal Read Receipts Matrix Packets</strong>
+                            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">If muted, you will no longer broadcast read metrics logs to conversation peers, nor process outbound confirmation check ticks from them.</p>
+                        </div>
+                    </label>
+                    <label style="display:flex; align-items:flex-start; gap:10px; font-size:14px; cursor:pointer; margin-top:8px;">
+                        <input type="checkbox" checked style="margin-top:3px;">
+                        <div>
+                            <strong>Active Capture Frame Canvas Protection Alarm Alert Warnings</strong>
+                            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Trigger a real-time warning broadcast message toast flag if a peer executes a viewport device clip frame screenshot capture during secure layout sync loops.</p>
+                        </div>
+                    </label>
+                </div>
+
+            </main>
+
+        </div>
+    </div>
+
+    <div id="modalShellCallRoomTelemetryInterfaceOverlay" class="call-room-overlay-shroud is-hidden">
+        
+        <div class="call-video-stream-canvas-container is-hidden" id="callVideoStreamCanvasViewportContainerLayer">
+            <video class="mock-video-stream-track" id="telemetryMockRemoteVideoStreamTrackNode" loop muted playsinline src="https://assets.mixkit.co/videos/preview/mixkit-woman-waving-at-laptop-camera-during-video-call-42352-large.mp4"></video>
+            <div class="self-pip-video-track">
+                <video class="mock-video-stream-track" id="telemetryMockLocalVideoStreamTrackNode" loop muted playsinline src="https://assets.mixkit.co/videos/preview/mixkit-man-holding-smartphone-waving-at-screen-42354-large.mp4"></video>
+            </div>
+        </div>
+
+        <div class="call-peer-profile-identity" id="callPaneCentralIdentityMetadataGrouping">
+            <div class="call-avatar-circle">
+                <img id="callPaneAvatarPreviewTarget" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Target Identity Active Avatar Focus Window">
+            </div>
+            <h2 id="callPaneNameTargetFieldDisplayString" style="font-size: 28px; font-weight: 700;">Sarah Jenkins</h2>
+            <span class="call-state-notice-string" id="callPaneTelemetryStatusIndicatorLabel">Securing Frequency Allocation Matrix Channels...</span>
+        </div>
+
+        <div class="call-control-footer-toolbar">
+            <button class="call-action-circle-btn" onclick="alert('Microphone hardware acquisition muting filter toggled...')" aria-label="Toggle structural input mute state">🎙️</button>
+            <button class="call-action-circle-btn" onclick="alert('Loudspeaker frequency audio route modifier updated...')" aria-label="Toggle speakerphone output driver tracking mode">🔊</button>
+            <button class="call-action-circle-btn disconnect-hangup" onclick="terminateActiveTelemetryCallSessionLoop()" aria-label="Sever communication matrix routing connection channels">❌</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
